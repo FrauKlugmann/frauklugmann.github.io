@@ -203,7 +203,7 @@ footer{color:var(--muted);text-align:right;font-size:.85rem;padding-top:4px}
 <script>
 (function(){
 "use strict";
-const ROOM=1, LAST=3, MIN=30, PER=3, W=1672, H=941, STORE="freizeitbad-r";
+const NEXT=true;const ROOM=1, LAST=3, MIN=30, PER=3, W=1672, H=941, STORE="freizeitbad-r";
 const DH=(()=>{
 function lin(P,Q,o){o=o||{};return '<line x1="'+P[0].toFixed(1)+'" y1="'+P[1].toFixed(1)+'" x2="'+Q[0].toFixed(1)+'" y2="'+Q[1].toFixed(1)+'" stroke="'+(o.st||"#000")+'" stroke-width="'+(o.sw||2)+'"'+(o.dash?' stroke-dasharray="'+o.dash+'"':'')+' stroke-linecap="round"/>';}
 const ein=d=>{const l=Math.hypot(d[0],d[1])||1;return [d[0]/l,d[1]/l];};
@@ -577,7 +577,7 @@ function win(){overlay.hidden=true;panel.innerHTML="";clearInterval(tick);
  later(()=>{
   showPanel(`<p class="label">${CFG.openShort}</p><h2 id="ptitle">Raum ${ROOM} geschafft!</h2><p>${CFG.winText}</p>
    <div class="stats"><div class="card"><div class="n">${fmt(used).replace("+","")}</div><span class="label">Zeit in Raum ${ROOM}</span></div><div class="card"><div class="n">${S.mistakes}</div><span class="label">Fehlversuche</span></div><div class="card"><div class="n">${fmt(S.seconds).replace("+","−")}</div><span class="label">Restzeit für Raum 2</span></div></div>
-   <div class="row"><button class="btn alt" id="again">Nochmal mit neuen Aufgaben</button></div>`,"#again");
+   <div class="row">${NEXT?`<a class="btn" id="weiter" href="raum${ROOM+1}.html?rest=${S.seconds}&fehler=${S.mistakes}&zeit=${total}">Weiter zu Raum ${ROOM+1} ➜</a>`:`<span class="label">Raum ${ROOM+1} öffnet bald.</span>`}<button class="btn alt" id="again">Nochmal mit neuen Aufgaben</button></div>`,NEXT?"#weiter":"#again");
   panel.querySelector(".close").hidden=true;$("#again").addEventListener("click",restart)},3600)}
 function plan(){if(!S.started){intro();return}
  showPanel(`<h2 id="ptitle">Übersicht</h2><div class="keytags">${ORDER.map((k,i)=>S.st[k].done?`<span class="keytag got">${ST[k].name}: ${i+1}. Ziffer ${S.st[k].digit}</span>`:(S.st[k].i>0?`<span class="keytag">${ST[k].name}: ${S.st[k].i} von ${PER}</span>`:`<span class="keytag">❓ noch nicht gefunden</span>`)).join("")}</div><p>Fehlversuche bisher: <b>${S.mistakes}</b></p><div class="row"><button class="btn" data-close>Zurück</button></div>`)}
