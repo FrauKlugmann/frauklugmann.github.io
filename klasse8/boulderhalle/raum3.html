@@ -412,7 +412,7 @@ function mk_bank(){
  const L=pick([160,180,200]),B=40,Hh=pick([45,50]);const oben=L*B,vorn=2*L*Hh,seit=2*B*Hh,ges=(oben+vorn+seit)/10000,d=Math.ceil(ges/1.5-1e-9);
  const t1=T(`Die Holzbank ist ein Quader: <b>${de(L/100)} m</b> lang, <b>${B} cm</b> tief und <b>${Hh} cm</b> hoch. Sie wird lackiert, nur die <b>Unterseite</b> nicht. Wie viele <b>m²</b> werden lackiert?`,"N",ges,{tip1:"Oben, vorne, hinten und die zwei Seiten. Rechnet alles in Metern.",tip2:`oben ${de(L/100)} m · 0,4 m; vorne und hinten 2 · ${de(L/100)} m · ${de(Hh/100)} m; Seiten 2 · 0,4 m · ${de(Hh/100)} m.`,lh:{g:`Bank ${de(L/100)} m × 0,4 m × ${de(Hh/100)} m, ohne Unterseite`,s:"lackierte Fläche in m²",e:"m²"}});
  const t2=T(`Eine Dose Lack reicht für <b>1,5 m²</b>. Wie viele Dosen muss die Trainerin kaufen?`,"N",d,{tip1:"Teilt die Fläche durch 1,5 m².",tip2:"Nicht abrunden – sonst reicht der Lack nicht!",lh:{g:`${de(ges)} m², 1 Dose für 1,5 m²`,s:"Anzahl Dosen (aufrunden)",e:""}});
- const t3=T(`Auf die Sitzfläche (${de(L/100)} m × ${B} cm) kommt ein Polster. Wie viel Stoff braucht man dafür in <b>dm²</b>?`,"N",oben/100,{tip1:"Rechnet beide Maße in dm um: 1 m = 10 dm.",tip2:`${L/10} dm · ${B/10} dm.`});
+ const t3=T(`Die Sitzfläche (${de(L/100)} m × ${B} cm) wird neu lackiert. Wie viele <b>dm²</b> müssen lackiert werden?`,"N",oben/100,{tip1:"Rechnet beide Maße in dm um: 1 m = 10 dm.",tip2:`${L/10} dm · ${B/10} dm.`});
  return [t1,t2,t3]}
 let TAFEL=null;
 const MAKERS={tuerkis:mk_tuerkis,gelb:mk_gelb,mitte:mk_mitte,bank:mk_bank};
