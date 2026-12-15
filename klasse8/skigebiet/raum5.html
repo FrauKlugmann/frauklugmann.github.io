@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Escape-Room Skigebiet – Raum 5: Die Berghütte</title><meta name="claude:search" content="Digitaler Escape-Room Klasse 8 zu linearen Funktionen (Funktionsbegriff, proportionale Funktionen, Steigung, f(x) = m · x + n, Funktionsgleichung bestimmen, Achsenschnittpunkte, Lage zweier Geraden, Tarife vergleichen), Raum 5 von 6: Die Berghütte im Skigebiet. Gegenstände im Foto antippen, Aufgaben lösen, Ziffern für das Zahlenschloss sammeln.">
+<title>Escape-Room Skigebiet – Raum 5: Die Berghütte</title><meta name="claude:search" content="Digitaler Escape-Room Klasse 8 zu linearen Funktionen (Funktionsbegriff, proportionale Funktionen, Anstieg, f(x) = m · x + n, Funktionsgleichung bestimmen, Achsenschnittpunkte, Lage zweier Geraden, Tarife vergleichen), Raum 5 von 6: Die Berghütte im Skigebiet. Gegenstände im Foto antippen, Aufgaben lösen, Ziffern für das Zahlenschloss sammeln.">
 <meta name="apple-mobile-web-app-title" content="Skigebiet">
 <style>
 /* Escape-Room Skigebiet */
@@ -430,10 +430,10 @@ function mk_ofen(){let T0,k,xe;do{T0=pick([80,84,90,96,100]);k=pick([4,5,6,8]);x
 function mk_kakao(){const m=pick([2,-2,3,0.5,-0.5,1.5,-3]),n1=nz(-4,4),art=rand(3);
  const m2=art===0?m:art===1?-1/m:pick([m+1,-m]),n2=n1+pick([2,3,-2]);const L=["parallel","orthogonal (senkrecht)","sie schneiden sich schräg"],k=Math.abs(m-m2)<1e-9?0:Math.abs(m*m2+1)<1e-9?1:2;
  const t1=C(`Auf den Tassen stehen ${tm(m,n1)} und ${tm(m2,n2,"g(x)")}. Wie liegen die Geraden zueinander?`,[L[k]].concat(L.filter((_,i)=>i!==k)),0,
-  {tip1:"Vergleicht die Steigungen m₁ und m₂.",tip2:"Gleiches m → parallel. m₁ · m₂ = −1 → orthogonal."});
+  {tip1:"Vergleicht die Anstiege m₁ und m₂.",tip2:"Gleiches m → parallel. m₁ · m₂ = −1 → orthogonal."});
  const p=nz(-4,4),mm=pick([2,-3,0.5,-1.5]),q=nz(-5,5);
  const t2=C(`Welche Gerade ist parallel zu ${tm(mm,q)} und geht durch P(0 | ${de(p)})?`,opt4(tm(mm,p,"g(x)"),[tm(-mm,p,"g(x)"),tm(mm,q===p?q+1:q,"g(x)"),tm(p,mm,"g(x)"),tm(-1/mm,p,"g(x)")]),0,
-  {tip1:"Parallele Geraden haben dieselbe Steigung.",tip2:`m = ${mS(mm)}, und P liegt auf der y-Achse – also ist n = ${de(p)}.`});
+  {tip1:"Parallele Geraden haben denselben Anstieg.",tip2:`m = ${mS(mm)}, und P liegt auf der y-Achse – also ist n = ${de(p)}.`});
  const mo=pick([2,-2,4,0.5,-0.25,3]),no=nz(-3,3);
  const t3=C(`Welche Gerade steht senkrecht auf ${tm(mo,no)}?`,opt4(tm(-1/mo,1,"g(x)"),[tm(1/mo,1,"g(x)"),tm(-mo,1,"g(x)"),tm(mo,1,"g(x)")]),0,
   {tip1:"Für orthogonale Geraden gilt m₁ · m₂ = −1.",tip2:`m₂ = −1 : ${ZK(mo)}`});

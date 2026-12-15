@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Escape-Room Skigebiet – Raum 2: Der Skiverleih</title><meta name="claude:search" content="Digitaler Escape-Room Klasse 8 zu linearen Funktionen (Funktionsbegriff, proportionale Funktionen, Steigung, f(x) = m · x + n, Funktionsgleichung bestimmen, Achsenschnittpunkte, Lage zweier Geraden, Tarife vergleichen), Raum 2 von 6: Der Skiverleih im Skigebiet. Gegenstände im Foto antippen, Aufgaben lösen, Ziffern für das Zahlenschloss sammeln.">
+<title>Escape-Room Skigebiet – Raum 2: Der Skiverleih</title><meta name="claude:search" content="Digitaler Escape-Room Klasse 8 zu linearen Funktionen (Funktionsbegriff, proportionale Funktionen, Anstieg, f(x) = m · x + n, Funktionsgleichung bestimmen, Achsenschnittpunkte, Lage zweier Geraden, Tarife vergleichen), Raum 2 von 6: Der Skiverleih im Skigebiet. Gegenstände im Foto antippen, Aufgaben lösen, Ziffern für das Zahlenschloss sammeln.">
 <meta name="apple-mobile-web-app-title" content="Skigebiet">
 <style>
 /* Escape-Room Skigebiet */
@@ -407,7 +407,7 @@ function shine(L,box){const d=document.createElement("div");d.style.cssText=`pos
  d.innerHTML=`<div style="position:absolute;top:-20%;left:-40%;width:30%;height:140%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.45),rgba(255,255,255,0));transform:skewX(-20deg);animation:glanz 6s ease-in-out infinite"></div>`;L.appendChild(d)}
 function flick(L,box,col){const d=document.createElement("div");d.style.cssText=`position:absolute;left:${px(box[0])};top:${py(box[1])};width:${px(box[2]-box[0])};height:${py(box[3]-box[1])};border-radius:6%;background:${col};mix-blend-mode:screen;animation:scr 3.2s ease-in-out infinite;pointer-events:none`;L.appendChild(d)}
 
-/* ===== Raum 2: Der Skiverleih (Woche 2: Proportionale Funktionen und Steigung) ===== */
+/* ===== Raum 2: Der Skiverleih (Woche 2: Proportionale Funktionen und Anstieg) ===== */
 let PR={ski:18,helm:4,schuh:7};
 function mk_tafel(){PR={ski:pick([16,18,20,22]),helm:pick([3,4,5]),schuh:pick([6,7,8])};const{ski,helm,schuh}=PR,d=ri(3,6),d2=ri(4,7),sum=(ski+helm+schuh)*d,s2=(ski+schuh)*d2;
  const t1=C(`An der Tafel stehen die Preise pro Tag. Der Preis für Ski ist proportional zur Anzahl der Tage x. Welche Gleichung beschreibt ihn?`,
@@ -419,7 +419,7 @@ function mk_tafel(){PR={ski:pick([16,18,20,22]),helm:pick([3,4,5]),schuh:pick([6
   {lh:{g:`Ski ${ski} € und Schuhe ${schuh} € pro Tag, zusammen ${s2} €`,s:"Anzahl der Tage",e:"Tage"},tip1:"Wie viel kosten Ski und Schuhe zusammen pro Tag?",tip2:`${s2} € : ${ski+schuh} €`});
  return [t1,t2,t3]}
 function mk_wand(){const m=pick([1.5,0.5,-0.5,-1.5,2.5,-2.5]),f=fz(m);
- const t1=N_(`Auf einem Snowboard klebt ein Graph. Lest die Steigung m ab. Gebt sie als Dezimalzahl ein.`,m,
+ const t1=N_(`Auf einem Snowboard klebt ein Graph. Lest den Anstieg m ab. Gebt sie als Dezimalzahl ein.`,m,
   {fig:STD(K=>K.ger(m,0)),tip1:"Sucht zwei Gitterpunkte auf der Geraden und legt ein Steigungsdreieck an.",tip2:`Geht ${f[1]} Kästchen nach rechts. Wie viele Kästchen geht es nach oben oder unten?`});
  const m2=pick([2,-2,0.5,-0.5,3]),L=shuffle([[m2,0],[-m2,0],[m2===2||m2===-2?m2/4:m2*2,0]]),z=L.findIndex(l=>l[0]===m2);
  const t2=C(`Welcher Graph gehört zu ${tm(m2,0)}?`,[`Graph ${ABC[z]}`].concat([0,1,2].filter(i=>i!==z).map(i=>`Graph ${ABC[i]}`)),0,

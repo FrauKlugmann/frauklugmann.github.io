@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Escape-Room Skigebiet – Raum 3: Die Gondel</title><meta name="claude:search" content="Digitaler Escape-Room Klasse 8 zu linearen Funktionen (Funktionsbegriff, proportionale Funktionen, Steigung, f(x) = m · x + n, Funktionsgleichung bestimmen, Achsenschnittpunkte, Lage zweier Geraden, Tarife vergleichen), Raum 3 von 6: Die Gondel im Skigebiet. Gegenstände im Foto antippen, Aufgaben lösen, Ziffern für das Zahlenschloss sammeln.">
+<title>Escape-Room Skigebiet – Raum 3: Die Gondel</title><meta name="claude:search" content="Digitaler Escape-Room Klasse 8 zu linearen Funktionen (Funktionsbegriff, proportionale Funktionen, Anstieg, f(x) = m · x + n, Funktionsgleichung bestimmen, Achsenschnittpunkte, Lage zweier Geraden, Tarife vergleichen), Raum 3 von 6: Die Gondel im Skigebiet. Gegenstände im Foto antippen, Aufgaben lösen, Ziffern für das Zahlenschloss sammeln.">
 <meta name="apple-mobile-web-app-title" content="Skigebiet">
 <style>
 /* Escape-Room Skigebiet */
@@ -420,7 +420,7 @@ function mk_display(){GD={v:pick([40,50,60]),h0:pick([1100,1200,1300])};const{v,
  return [t1,t2,t3]}
 function mk_fenster(){let m,n;do{m=pick([0.5,1.5,-0.5,-1.5,2,-2]);n=nz(-3,3)}while(Math.abs(m*4+n)>5&&Math.abs(-m*4+n)>5);const fig=STD(K=>K.ger(m,n)),f=fz(m);
  const t1=N_(`Auf die Scheibe ist eine Gerade gemalt. Lest n ab (Schnittpunkt mit der y-Achse).`,n,{fig,tip1:"n ist der y-Wert, bei dem die Gerade die y-Achse schneidet.",tip2:"Schaut, wo die Gerade die senkrechte Achse kreuzt."});
- const t2=N_(`Lest die Steigung m derselben Geraden ab. Gebt sie als Dezimalzahl ein.`,m,{fig,tip1:"Legt ab S<sub>y</sub> ein Steigungsdreieck an.",tip2:`Geht ${f[1]} nach rechts – wie viel nach oben oder unten?`});
+ const t2=N_(`Lest den Anstieg m derselben Geraden ab. Gebt sie als Dezimalzahl ein.`,m,{fig,tip1:"Legt ab S<sub>y</sub> ein Steigungsdreieck an.",tip2:`Geht ${f[1]} nach rechts – wie viel nach oben oder unten?`});
  const t3=C(`Welche Gleichung gehört zu der Geraden?`,opt4(tm(m,n),[tm(m,-n),tm(-m,n),tm(-m,-n),tm(n,m)]),0,{fig,tip1:"Setzt eure Werte für m und n in f(x) = m · x + n ein.",tip2:`m = ${de(m)}, n = ${de(n)}`});
  return [t1,t2,t3]}
 function mk_bank(){const lin=Math.random()<.5,xs=[0,2,4,6],a=pick([3,4,5]),b=nz(-4,4);let ys=xs.map(x=>a*x/2+b);if(!lin)ys[3]+=pick([1,2,-2]);
@@ -445,7 +445,7 @@ const ROOMCFG={
   {id:"display",name:"Display",title:"Das Display in der Kabine",found:"Auf dem Display erscheint eine Ziffer",intro:"Auf dem kleinen Bildschirm stehen die Daten der Fahrt."},
   {id:"fenster",name:"Fensterscheibe",title:"Die Fensterscheibe",found:"Im beschlagenen Glas erscheint eine Ziffer",intro:"Jemand hat mit dem Finger einen Graphen auf die beschlagene Scheibe gemalt."},
   {id:"bank",name:"Sitzbank",title:"Die Sitzbank",found:"Unter dem Polster klemmt ein Zettel mit einer Ziffer",intro:"Unter der Sitzbank und an der Haltestange findet ihr Zahlen."}],
- hint:{stange:["Die Haltestange",`<p>An der Stange klebt ein Merkzettel:</p><p><b>f(x) = m · x + n</b></p><p><b>n</b>: Schnittpunkt mit der y-Achse S<sub>y</sub>(0 | n), der Startwert.</p><p><b>m</b>: Steigung – um so viel ändert sich y, wenn x um 1 wächst.</p><p><b>Punktprobe:</b> x einsetzen, Ergebnis mit y vergleichen.</p>`]},
+ hint:{stange:["Die Haltestange",`<p>An der Stange klebt ein Merkzettel:</p><p><b>f(x) = m · x + n</b></p><p><b>n</b>: Schnittpunkt mit der y-Achse S<sub>y</sub>(0 | n), der Startwert.</p><p><b>m</b>: Anstieg – um so viel ändert sich y, wenn x um 1 wächst.</p><p><b>Punktprobe:</b> x einsetzen, Ergebnis mit y vergleichen.</p>`]},
  look:{station:["Die Bergstation","Da vorne liegt die Bergstation. So nah – und doch steht die Gondel still."],sonne:["Die Sonne","Die Sonne blendet. Zum Glück habt ihr eine Skibrille."]},
  hot:[["tuer",0,120,165,440,"Kabinentür mit Bedienfeld"],["display",1195,205,1298,330,"Display"],["fenster",300,330,700,555,"Fensterscheibe"],["bank",370,575,1270,720,"Sitzbank"],["stange",170,445,275,500,"Haltestange"],["station",795,255,900,305,"Bergstation"],["sonne",40,160,190,320,"Sonne"]],
  alias:{},glows:[],
