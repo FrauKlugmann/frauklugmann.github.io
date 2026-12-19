@@ -419,13 +419,13 @@ function mk_raketen(){const fl=pick([3,4,6]),k=pick(["dreiseitiges","vierseitige
  const t3=NG(`Wie viele Kanten haben alle ${fl} Flossen zusammen?`,fl*3*n,{tip1:"Ein Prisma mit n Ecken in der Grundfläche hat 3 · n Kanten.",tip2:`${fl} · 3 · ${n}`,lh:{g:`${fl} Flossen, je ${k} Prisma`,s:"Kanten insgesamt"}});
  return [t1,t2,t3]}
 function mk_pyramide(){const n=rint(6,10),k=2*rint(6,12);
- const t1=NG(`Die Info-Säule ist eine Pyramide. Ihre Grundfläche ist ein ${n}-Eck. Wie viele Kanten hat sie?`,2*n,{fig:pyrF(),tip1:"Kanten unten und Kanten zur Spitze.",tip2:`K = 2 · ${n}`,lh:{g:`${n}-Eck`,s:"Kanten"}});
+ const t1=NG(`Geplant war die Info-Säule eigentlich als Pyramide mit einem ${n}-Eck als Grundfläche. Wie viele Kanten hätte diese Pyramide gehabt?`,2*n,{tip1:"Kanten unten und Kanten zur Spitze.",tip2:`K = 2 · ${n}`,lh:{g:`${n}-Eck`,s:"Kanten"}});
  const t2=NG(`Eine andere Pyramide im Museumsshop hat ${k} Kanten. Wie viele Flächen hat sie?`,k/2+1,{tip1:"Erst n bestimmen: K = 2 · n.",tip2:`n = ${k/2}, F = n + 1`,lh:{g:`${k} Kanten`,s:"Flächen"}});
  const t3=C(`Prüft den Satz von Euler an einer Pyramide mit einem ${n}-Eck als Grundfläche: E + F − K = ?`,["2","0","1",String(n)],0,{tip1:"E = n + 1, F = n + 1, K = 2 · n.",tip2:`${n+1} + ${n+1} − ${2*n}`,lh:{g:`${n}-Eck`,s:"E + F − K"}});
  return [t1,t2,t3]}
 function mk_globus(){
  const t1=C("Der große Globus ist eine Kugel. Warum gibt es keine Weltkarte, die ganz ohne Verzerrung ist?",["Eine Kugel hat kein Netz – man kann ihre Oberfläche nicht flach ausbreiten.","Die Erde ist zu groß für ein Blatt Papier.","Weil die Kugel Ecken hat.","Weil die Kugel zwei Grundflächen hat."],0,{tip1:"Versucht in Gedanken, eine Orangenschale flach zu drücken.",tip2:"Kugel und Netz …",lh:{g:"Globus",s:"Grund"}});
- const t2=C("Neben dem Globus steht eine Kuppel als Modell. Welcher Körper ist das?",["eine Halbkugel","eine Kugel","ein Kegel","ein Zylinder"],0,{tip1:"Unten flach, oben rund.",tip2:"Eine halbe …",lh:{g:"Kuppel",s:"Körper"}});
+ const t2=C("Stellt euch vor, der Globus wird genau am Äquator durchgeschnitten. Welcher Körper ist eine der beiden Hälften?",["eine Halbkugel","eine Kugel","ein Kegel","ein Zylinder"],0,{tip1:"Unten flach wie ein Kreis, oben rund wie eine Kuppel.",tip2:"Eine halbe …",lh:{g:"Kuppel",s:"Körper"}});
  const L=pick([["Ein Blumentopf ist ein Kegel.","falsch – er hat keine Spitze, es ist ein Kegelstumpf"],["Eine Konservendose ist ein Prisma.","falsch – sie ist ein Zylinder"],["Ein Partyhut ist ein Kegel.","richtig"],["Eine Kugel hat genau eine Fläche.","richtig"]]);
  const o=L[1].startsWith("richtig")?["richtig","falsch – es fehlt die Spitze","falsch – es ist ein Prisma"]:[L[1],"richtig","falsch – es ist eine Pyramide"];
  const t3=C(`Stimmt das? „${L[0]}“`,o,0,{tip1:"Säule oder Spitze? Rund oder eckig?",tip2:"Schaut auf die Form genau.",lh:{g:L[0],s:"richtig oder falsch"}});
@@ -438,7 +438,7 @@ const ROOMCFG={
  winText:"Die Glastür gleitet zur Seite. Dahinter hört man Hämmern und Zischen: die Montagehalle.",
  st:[
   {id:"raketen",name:"Raketenmodelle",title:"Die Raketenmodelle",found:"Auf dem Sockel der Vitrine leuchtet eine Ziffer auf",intro:"In den Glasvitrinen stehen Modelle berühmter Raketen."},
-  {id:"pyramide",name:"Info-Säule",title:"Die Info-Säule",found:"Auf einem Bildschirm der Säule erscheint eine Ziffer",intro:"Die Info-Säule in der Mitte hat die Form einer Pyramide."},
+  {id:"pyramide",name:"Info-Säule",title:"Die Info-Säule",found:"Auf einem Bildschirm der Säule erscheint eine Ziffer",intro:"Die Info-Säule in der Mitte hat die Form einer Pyramide. Die Baupläne sahen aber zuerst ganz anders aus …"},
   {id:"globus",name:"Globus",title:"Der Globus",found:"Auf dem Sockel des Globus ist eine Ziffer eingraviert",intro:"Ein großer Globus dreht sich langsam auf seinem Sockel."}],
  hint:{schirm:["Der Bildschirm",`<p>Auf dem Bildschirm steht:</p><p><b>Pyramide</b> mit n Ecken in der Grundfläche:<br>E = n + 1 · K = 2 · n · F = n + 1</p><p><b>Prisma</b>: E = 2 · n · K = 3 · n · F = n + 2</p>`]},
  look:{astronaut:["Der Raumanzug","Ein echter Raumanzug! Er wiegt über 100 kg – im Weltall merkt man davon nichts."],fenster:["Der Blick nach draußen","Dort hinten steht der Startturm mit einer Rakete. Bald geht es los!"]},
