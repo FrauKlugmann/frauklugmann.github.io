@@ -1,4 +1,4 @@
-/* Mathe-Base – Zugang für Schüler der Emil-Petri-Schule Arnstadt
+/* Mathetour – Zugang für Schüler der Emil-Petri-Schule Arnstadt
    Erstellt von Marion Klugmann (November 2026) mit freundlicher Unterstützung von Claude. */
 (function () {
   var P = location.pathname;
@@ -56,7 +56,7 @@
       '</style>' +
       '<div class="bg"><form autocomplete="off">' +
       '<div class="schule">Emil-Petri-Schule Arnstadt</div>' +
-      '<h1>Mathe-Base</h1>' +
+      '<h1>Mathetour</h1>' +
       '<p>Diese Lernplattform ist nur für Schüler der Emil‑Petri‑Schule Arnstadt.</p>' +
       '<input type="text" placeholder="Code eingeben" aria-label="Code" autocapitalize="characters" autocorrect="off" spellcheck="false">' +
       '<button type="submit">Los geht\'s</button>' +
