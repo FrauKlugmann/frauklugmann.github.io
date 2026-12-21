@@ -211,7 +211,7 @@ footer{color:var(--muted);text-align:right;font-size:.85rem;padding-top:4px}
 "use strict";
 const AE=(()=>{let a=+new URLSearchParams(location.search).get("ae");if(![1,2,3].includes(a)){try{a=+localStorage.getItem("stunt-ae")}catch(e){}}return [1,2,3].includes(a)?a:0})();
 let AESET=AE>0;const AEX=AE||3;
-const ROOM=4, LAST=Math.max(1,[0,3,4,4][AEX]), MIN=25, PER=3, W=1344, H=756, STORE="stunt-r";
+const ROOM=4, LAST=Math.max(1,[0,3,4,5][AEX]), MIN=25, PER=3, W=1344, H=756, STORE="stunt-r";
 const BAND={1:["grüne ","#2E7D32","AE I"],2:["blaue ","#1565C0","AE II"],3:["goldene ","#C9A227","AE III"]};
 (function(){const d=document.getElementById("hdots");if(!d)return;let h="";for(let i=1;i<=LAST;i++)h+=i<4?`<span><i class="ok">✓</i>${i}</span>`:i===4?`<span><i class="on" id="dotcur"></i>${i}</span>`:`<span><i></i>${i}</span>`;d.innerHTML=h;document.getElementById("hprog").setAttribute("aria-label","Fortschritt: Raum 4 von "+LAST)})();
 const DH=(()=>{
@@ -511,7 +511,7 @@ const ROOMCFG={
 
 
 function aeWahl(){showPanel(`<p class="label">Escape-Room Stunt-Filmset – Raum 1</p><h2 id="ptitle">Das Stunt-Filmset</h2><p>Bevor es losgeht: Wählt euer Niveau. Danach spielt ihr bis zu eurem Ziel-Raum und bekommt am Ende eure Stunt-Medaille.</p>
- <div class="opts"><button class="opt" data-ae="1">AE I (★) – bis Raum 3, grüne Medaille</button><button class="opt" data-ae="2">AE II (★★) – bis Raum 4, blaue Medaille</button><button class="opt" data-ae="3">AE III (★★★) – bis Raum 4, goldene Medaille (Raum 5 folgt)</button></div>`);
+ <div class="opts"><button class="opt" data-ae="1">AE I (★) – bis Raum 3, grüne Medaille</button><button class="opt" data-ae="2">AE II (★★) – bis Raum 4, blaue Medaille</button><button class="opt" data-ae="3">AE III (★★★) – bis Raum 5, goldene Medaille</button></div>`);
  panel.querySelector(".close").hidden=true;
  panel.querySelectorAll("[data-ae]").forEach(b=>b.addEventListener("click",()=>{try{localStorage.setItem("stunt-ae",b.dataset.ae)}catch(e){}location.search="?ae="+b.dataset.ae}))}
 function bandSvg(c){return `<svg viewBox="0 0 140 170" width="120" aria-hidden="true"><path d="M40 0 L70 60 L100 0" fill="none" stroke="${c}" stroke-width="18"/><circle cx="70" cy="110" r="50" fill="${c}" stroke="#fff" stroke-width="5"/><g transform="rotate(-8 70 112)"><rect x="40" y="104" width="60" height="34" rx="4" fill="#1a1208" stroke="#fff" stroke-width="2"/><rect x="40" y="92" width="60" height="11" fill="#fff" transform="rotate(-14 40 103)"/><path d="M50 92 l-6 11 M62 89 l-6 11 M74 86 l-6 11 M86 83 l-6 11" stroke="#1a1208" stroke-width="5" transform="rotate(-14 40 103)"/><text x="70" y="128" font-family="Arial" font-size="13" font-weight="bold" fill="${c}" text-anchor="middle">x² = 0</text></g></svg>`}
