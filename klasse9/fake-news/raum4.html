@@ -516,7 +516,8 @@ function punkte(d,mi,ma,o){o=o||{};const w=o.w||320,X=v=>22+(w-44)*(v-mi)/(ma-mi
  Object.keys(z).forEach(v=>{for(let i=0;i<z[v];i++)b+=`<circle cx="${n(X(+v))}" cy="${h-34-i*18}" r="7.5" fill="${o.c||"#6A1B9A"}"/>`;});return W(w,h,b,o,"Punktdiagramm");}
 function kreis(l,p,o){o=o||{};const C=["#1565C0","#C2410C","#2E7D32","#6A1B9A","#B58900"],c=80,R=70;let a=-Math.PI/2,b="";p.forEach((q,i)=>{const e=a+2*Math.PI*q/100,m=(a+e)/2;b+=`<path d="M${c},${c} L${n(c+R*Math.cos(a))},${n(c+R*Math.sin(a))} A${R},${R} 0 ${q>50?1:0} 1 ${n(c+R*Math.cos(e))},${n(c+R*Math.sin(e))} Z" fill="${C[i%5]}" stroke="#fff" stroke-width="2"/>`;a=e;});
  l.forEach((t,i)=>{b+=`<rect x="166" y="${22+i*26}" width="16" height="16" rx="3" fill="${C[i%5]}"/>`+roh(188,35+i*26,t,14,"#000","start");});return W(o.w||320,160,b,o,"Kreisdiagramm");}
-return {rad,kugeln,baum,venn,vt,saeulen,punkte,kreis,tx,FA};})();
+const XQ="<span style='display:inline-block;position:relative;line-height:1' aria-label='x quer'>x<i style='position:absolute;left:.02em;right:.02em;top:.17em;border-top:.085em solid currentColor'></i></span>",XW="<span style='display:inline-block;position:relative;line-height:1' aria-label='x Welle'>x<svg viewBox='0 0 10 4' style='position:absolute;left:.01em;top:-.03em;width:.54em;height:.2em;overflow:visible' aria-hidden='true'><path d='M.6 3 C2.2 -.8 4 .2 5 1.7 C6 3.2 7.9 4 9.4 .8' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round'/></svg></span>",XI="x<sub style='font-size:.62em;line-height:0'>min</sub>",XA="x<sub style='font-size:.62em;line-height:0'>max</sub>";
+return {XQ,XW,XI,XA,rad,kugeln,baum,venn,vt,saeulen,punkte,kreis,tx,FA};})();
 
 /* ===== Helfer „Stoppt die Fake News!“ ===== */
 const nice=x=>Math.abs(x*100-Math.round(x*100))<1e-6;
@@ -540,7 +541,7 @@ function mk_monitore(){const p=pick([60,70,80,90]),q=pick([50,60,80,90]),b=v=>ST
  const t2=NN(x+"Wie viel Prozent: Mindestens eine Kamera läuft?",100-(100-p)*(100-q)/100,"%","Das Gegenereignis ist: Beide sind aus.",`100 % minus ${de((100-p)*(100-q)/100)} %`,b());
  const t3=NN(x+"Wie viel Prozent: Genau eine Kamera läuft?",p*(100-q)/100+(100-p)*q/100,"%","Zwei Pfade passen: läuft–aus und aus–läuft.",`${de(p*(100-q)/100)} % + ${de((100-p)*q/100)} %`,b());return[t1,t2,t3]}
 function mk_pult(){const m=ri(12,25),A=[-1,0,1,0],B=pick([[-9,-1,4,6],[-7,-4,3,8],[-8,-2,5,5]]),sw=Math.random()<.5,x=mix(A.map(q=>q+m)),y=mix(B.map(q=>q+m)),[X,Y]=sw?[y,x]:[x,y],kx=KENN(X),ky=KENN(Y),f=TABL(["Sender","Zuschauer in Tausend"],[["A",X.join("; ")],["B",Y.join("; ")]]);
- const t1=NN("Wie groß ist die Spannweite bei Sender B?",ky.sp,"","Größter Wert minus kleinster Wert.",`${ky.ma} − ${ky.mi}`,f);
+ const t1=NN("Wie groß ist die Spannweite d bei Sender B?",ky.sp,"","Maximum minus Minimum.",`d = ${ky.ma} − ${ky.mi}`,f);
  const t2=C("Beide Sender haben dasselbe arithmetische Mittel. Welcher hat die gleichmäßigeren Zuschauerzahlen?",["Sender A","Sender B","Das kann man nicht sagen."],kx.sp<ky.sp?0:1,{shuf:false,fig:f,tip1:"Vergleicht die Spannweiten.",tip2:"Kleine Spannweite bedeutet: gleichmäßig."});
  const[d,k]=daten(5,6,16),z=k.ma+pick([20,30,40,50]),t3=NN(`Zuschauer in Tausend: <b>${k.s.join("; ")}</b>. Durch einen Tippfehler wird aus ${k.ma} die Zahl ${z}. Um wie viel steigt das arithmetische Mittel?`,(z-k.ma)/5,"","Nur die Summe ändert sich.",`(${z} − ${k.ma}) : 5`);return[t1,t2,t3]}
 function mk_lampen(){const r=ri(3,5),g=ri(2,5),n=r+g,N=n*(n-1),x=`In einer Kiste sind ${r} rote und ${g} grüne Ersatzlampen. Ihr nehmt blind zwei heraus. `,f=STO.baum({n:["r","g"],p:["",""],m:["r","g","r","g"],q:["","","",""],e:["rr","rg","gr","gg"]});

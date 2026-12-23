@@ -516,7 +516,8 @@ function punkte(d,mi,ma,o){o=o||{};const w=o.w||320,X=v=>22+(w-44)*(v-mi)/(ma-mi
  Object.keys(z).forEach(v=>{for(let i=0;i<z[v];i++)b+=`<circle cx="${n(X(+v))}" cy="${h-34-i*18}" r="7.5" fill="${o.c||"#6A1B9A"}"/>`;});return W(w,h,b,o,"Punktdiagramm");}
 function kreis(l,p,o){o=o||{};const C=["#1565C0","#C2410C","#2E7D32","#6A1B9A","#B58900"],c=80,R=70;let a=-Math.PI/2,b="";p.forEach((q,i)=>{const e=a+2*Math.PI*q/100,m=(a+e)/2;b+=`<path d="M${c},${c} L${n(c+R*Math.cos(a))},${n(c+R*Math.sin(a))} A${R},${R} 0 ${q>50?1:0} 1 ${n(c+R*Math.cos(e))},${n(c+R*Math.sin(e))} Z" fill="${C[i%5]}" stroke="#fff" stroke-width="2"/>`;a=e;});
  l.forEach((t,i)=>{b+=`<rect x="166" y="${22+i*26}" width="16" height="16" rx="3" fill="${C[i%5]}"/>`+roh(188,35+i*26,t,14,"#000","start");});return W(o.w||320,160,b,o,"Kreisdiagramm");}
-return {rad,kugeln,baum,venn,vt,saeulen,punkte,kreis,tx,FA};})();
+const XQ="<span style='display:inline-block;position:relative;line-height:1' aria-label='x quer'>x<i style='position:absolute;left:.02em;right:.02em;top:.17em;border-top:.085em solid currentColor'></i></span>",XW="<span style='display:inline-block;position:relative;line-height:1' aria-label='x Welle'>x<svg viewBox='0 0 10 4' style='position:absolute;left:.01em;top:-.03em;width:.54em;height:.2em;overflow:visible' aria-hidden='true'><path d='M.6 3 C2.2 -.8 4 .2 5 1.7 C6 3.2 7.9 4 9.4 .8' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round'/></svg></span>",XI="x<sub style='font-size:.62em;line-height:0'>min</sub>",XA="x<sub style='font-size:.62em;line-height:0'>max</sub>";
+return {XQ,XW,XI,XA,rad,kugeln,baum,venn,vt,saeulen,punkte,kreis,tx,FA};})();
 
 /* ===== Helfer „Stoppt die Fake News!“ ===== */
 const nice=x=>Math.abs(x*100-Math.round(x*100))<1e-6;

@@ -516,7 +516,8 @@ function punkte(d,mi,ma,o){o=o||{};const w=o.w||320,X=v=>22+(w-44)*(v-mi)/(ma-mi
  Object.keys(z).forEach(v=>{for(let i=0;i<z[v];i++)b+=`<circle cx="${n(X(+v))}" cy="${h-34-i*18}" r="7.5" fill="${o.c||"#6A1B9A"}"/>`;});return W(w,h,b,o,"Punktdiagramm");}
 function kreis(l,p,o){o=o||{};const C=["#1565C0","#C2410C","#2E7D32","#6A1B9A","#B58900"],c=80,R=70;let a=-Math.PI/2,b="";p.forEach((q,i)=>{const e=a+2*Math.PI*q/100,m=(a+e)/2;b+=`<path d="M${c},${c} L${n(c+R*Math.cos(a))},${n(c+R*Math.sin(a))} A${R},${R} 0 ${q>50?1:0} 1 ${n(c+R*Math.cos(e))},${n(c+R*Math.sin(e))} Z" fill="${C[i%5]}" stroke="#fff" stroke-width="2"/>`;a=e;});
  l.forEach((t,i)=>{b+=`<rect x="166" y="${22+i*26}" width="16" height="16" rx="3" fill="${C[i%5]}"/>`+roh(188,35+i*26,t,14,"#000","start");});return W(o.w||320,160,b,o,"Kreisdiagramm");}
-return {rad,kugeln,baum,venn,vt,saeulen,punkte,kreis,tx,FA};})();
+const XQ="<span style='display:inline-block;position:relative;line-height:1' aria-label='x quer'>x<i style='position:absolute;left:.02em;right:.02em;top:.17em;border-top:.085em solid currentColor'></i></span>",XW="<span style='display:inline-block;position:relative;line-height:1' aria-label='x Welle'>x<svg viewBox='0 0 10 4' style='position:absolute;left:.01em;top:-.03em;width:.54em;height:.2em;overflow:visible' aria-hidden='true'><path d='M.6 3 C2.2 -.8 4 .2 5 1.7 C6 3.2 7.9 4 9.4 .8' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round'/></svg></span>",XI="x<sub style='font-size:.62em;line-height:0'>min</sub>",XA="x<sub style='font-size:.62em;line-height:0'>max</sub>";
+return {XQ,XW,XI,XA,rad,kugeln,baum,venn,vt,saeulen,punkte,kreis,tx,FA};})();
 
 /* ===== Helfer „Stoppt die Fake News!“ ===== */
 const nice=x=>Math.abs(x*100-Math.round(x*100))<1e-6;
@@ -541,14 +542,14 @@ function mk_papier(){const n=pick([20,25,40,50]),N=pick([["Hund","Katze","Fisch"
  let a,b,c,e;do{a=ri(5,15);b=pick([20,25]);c=ri(8,30);e=pick([40,50])}while(Math.abs(a/b-c/e)<.03||c<=a);const r=a/b>c/e;
  const t3=C(`Bogen 1: ${a} von ${b} sagen „ja“. Bogen 2: ${c} von ${e} sagen „ja“. Wo ist der Anteil größer?`,["Bogen 1","Bogen 2","Er ist gleich."],r?0:1,{shuf:false,tip1:"Rechnet beide Anteile in Prozent um.",tip2:`${a} : ${b} und ${c} : ${e}`});return[t1,t2,t3]}
 function mk_kork(){const[d,k]=daten(AEX>=2?pick([6,7]):5,2,AEX>=2?20:12),q=pick(["Anrufe pro Tag","Briefe pro Tag","Zuschauer in Tausend","Beiträge pro Sendung"]),x=`${q}: <b>${d.join("; ")}</b>. `;
- const t1=NN(x+"Wie groß ist die Spannweite?",k.sp,"","Größter Wert minus kleinster Wert.",`${k.ma} − ${k.mi}`);
- const t2=NN(x+"Wie groß ist der Median?",k.md,"","Sortiert die Werte zuerst.","Sortiert: "+k.s.join("; "));
- const t3=NN(x+"Wie groß ist das arithmetische Mittel?",k.am,"","Summe aller Werte durch die Anzahl der Werte.",`${k.su} : ${d.length}`);return[t1,t2,t3]}
+ const t1=NN(x+"Wie groß ist die Spannweite d?",k.sp,"","Maximum minus Minimum.",`d = ${k.ma} − ${k.mi}`);
+ const t2=NN(x+`Wie groß ist der Median ${STO.XW}?`,k.md,"","Stellt zuerst die Rangliste auf. Der Median steht in ihrer Mitte.","Rangliste: "+k.s.join("; "));
+ const t3=NN(x+`Wie groß ist das arithmetische Mittel ${STO.XQ}?`,k.am,"","Summe aller Werte durch die Anzahl der Werte.",`${k.su} : ${d.length}`);return[t1,t2,t3]}
 function mk_monitor(){const[d,k]=daten(pick([7,8]),1,9),f=STO.punkte(d,0,10,{w:320});
- const t1=NN("Jeder Punkt ist eine Person. Welcher Wert ist der Modalwert?",k.mo[0],"","Der Modalwert kommt am häufigsten vor.","Sucht den höchsten Stapel.",f);
+ const t1=NN("Jeder Punkt ist eine Person. Welcher Wert ist der Modalwert m?",k.mo[0],"","Der Modalwert kommt am häufigsten vor.","Sucht den höchsten Stapel.",f);
  const v=[0,0,0].map(()=>ri(2,9)*2),l=["Mo","Di","Mi"],u=v[0]===v[1]?2:0;while(v[0]===v[1])v[1]=ri(2,9)*2;
  const t2=NN("Wie viele Meldungen kamen am Dienstag <b>"+(v[1]>v[0]?"mehr":"weniger")+"</b> als am Montag?",Math.abs(v[1]-v[0]),"","Lest beide Säulen ab.",`${Math.max(v[0],v[1])} − ${Math.min(v[0],v[1])}`,STO.saeulen(v,l,{y1:20,st:2,w:280,titel:"Meldungen"}));
- const t3=CU(...pick([["Gehälter: 2000 €, 2100 €, 2200 € und 20 000 €. Welche Kenngröße beschreibt das typische Gehalt am besten?",["der Median","das arithmetische Mittel","das Maximum"],0],["Welche Kenngröße zeigt, wie weit die Werte auseinanderliegen?",["die Spannweite","der Median","der Modalwert"],0],["Ein sehr großer Ausreißer kommt dazu. Welche Kenngröße ändert sich dadurch am wenigsten?",["der Median","das arithmetische Mittel","die Spannweite"],0]]),{tip1:"Überlegt, was jede Kenngröße beschreibt.",tip2:"Median: Mitte. Spannweite: Abstand. Arithmetisches Mittel: gleichmäßig verteilt."});return[t1,t2,t3]}
+ const t3=CU(...pick([["Gehälter: 2000 €, 2100 €, 2200 € und 20 000 €. Welche Kenngröße beschreibt das typische Gehalt am besten?",["der Median","das arithmetische Mittel","das Maximum"],0],["Welche Kenngröße zeigt, wie weit die Werte auseinanderliegen?",["die Spannweite","der Median","der Modalwert"],0],["Ein sehr großer Ausreißer kommt dazu. Welche Kenngröße ändert sich dadurch am wenigsten?",["der Median","das arithmetische Mittel","die Spannweite"],0]]),{tip1:"Überlegt, was jede Kenngröße beschreibt.",tip2:"Median: Mitte der Rangliste. Spannweite: Abstand. Arithmetisches Mittel: gleichmäßig verteilt."});return[t1,t2,t3]}
 const MAKERS={papier:W2(mk_papier),kork:W2(mk_kork),monitor:W2(mk_monitor)};
 const ROOMCFG={label:"Raum 2",labelTop:"RAUM 2 – DAS ARCHIV",where:"Im Archiv",title:"Wo sind die echten Zahlen?",
  intro:"Im Archiv lagern alle Umfragen des Senders. Die Hacker haben sie durcheinandergebracht. Die echten Daten liegen im Metallschrank. Die Ziffern für das Schloss stecken in den Papierbögen, an der Pinnwand und im Monitor.",
@@ -556,7 +557,7 @@ const ROOMCFG={label:"Raum 2",labelTop:"RAUM 2 – DAS ARCHIV",where:"Im Archiv"
  st:[{id:"papier",name:"Papierbögen",title:"Die Umfragebögen",found:"Mit der Lupe seht ihr eine winzige Ziffer",intro:"Auf dem Tisch liegen die Ergebnisse einer Umfrage."},
   {id:"kork",name:"Pinnwand",title:"Die Pinnwand",found:"Die Stecknadeln bilden zusammen eine Ziffer",intro:"Hier hängen die Zahlen der letzten Tage."},
   {id:"monitor",name:"Monitor",title:"Der Archiv-Computer",found:"In der Ecke des Bildschirms blinkt eine Ziffer",intro:"Der Computer zeigt alte Auswertungen."}],
- hint:{lupe:["Die Lupe","<p>Auf dem Griff steht eingraviert:</p><p><b>Median:</b> sortieren, dann die Mitte. Bei gerader Anzahl: Mitte zwischen den zwei mittleren Werten.</p>"],kasten:["Der Karteikasten","<p>Auf der ersten Karte steht: <b>arithmetisches Mittel = Summe durch Anzahl. Spannweite = Maximum − Minimum. Modalwert = häufigster Wert.</b></p>"]},
+ hint:{lupe:["Die Lupe","<p>Auf dem Griff steht eingraviert:</p><p><b>Der Median ist der mittlere Wert der Rangliste.</b> Bei gerader Anzahl: arithmetisches Mittel der zwei mittleren Werte.</p>"],kasten:["Der Karteikasten","<p>Auf der ersten Karte steht: <b>arithmetisches Mittel "+STO.XQ+" = Summe durch Anzahl.<br>Spannweite d = "+STO.XA+" − "+STO.XI+".<br>Modalwert m = häufigster Wert.</b></p>"]},
  look:{film:["Die Filmrolle","„Die besten Pannen von 1987“. Verlockend, aber keine Zeit."],lampe:["Die Schreibtischlampe","Warmes Licht. Hier hat jemand lange gearbeitet."]},
  hot:[["tuer",865,265,1108,520,"Metallschrank"],["papier",330,515,660,618,"Papierbögen"],["kork",108,70,364,342,"Pinnwand"],["monitor",1108,312,1332,505,"Monitor"],["lupe",660,565,796,630,"Lupe"],["kasten",797,402,1055,616,"Karteikasten"],["film",900,170,1078,264,"Filmrolle"],["lampe",470,300,630,540,"Schreibtischlampe"]],
  alias:{},glows:[],quads:{moni:{w:420,h:270,q:[[1116,320],[1326,320],[1322,460],[1114,448]]},pinn:{w:500,h:520,q:[[116,76],[360,115],[360,335],[120,335]]}},
